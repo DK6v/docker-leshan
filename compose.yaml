@@ -1,0 +1,26 @@
+services:
+  leshan:
+    image: dk6v/leshan-server:${VERSION}
+    container_name: leshan
+    build:
+      dockerfile: Dockerfile
+      context: ./docker
+      args:
+        - VERSION=${VERSION}
+    ports:
+      - "5683:5683/udp"    # CoAP
+      - "5684:5684/udp"    # CoAPS (DTLS)
+      - "38180:8080"        # Web UI
+    environment:
+      - LESHAN_HOST=0.0.0.0
+      - LESHAN_PORT=5683
+      - LESHAN_DTLS_PORT=5684
+      - LESHAN_BOOTSTRAP=true
+#    volumes:
+#      - ./data:/var/lib/leshan
+    restart: "no"
+
+networks:
+  default:
+    external: true
+    name: docker-internal
